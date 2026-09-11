@@ -48,6 +48,21 @@
       "has": [
         {
           "type": "host",
+          "value": "www.cocktailomaker.ru"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "coctailomaker.vercel.app"
         }
       ],
@@ -175,7 +190,7 @@
       ]
     },
     {
-      "source": "/profile",
+      "source": "/favorites",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -184,16 +199,7 @@
       ]
     },
     {
-      "source": "/home",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/mobile",
+      "source": "/home/mobile",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -203,15 +209,6 @@
     },
     {
       "source": "/user-recipe/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/auth/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",
