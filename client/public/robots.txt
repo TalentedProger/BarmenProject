@@ -1,48 +1,5 @@
-# Robots.txt for Cocktailo Maker
-# https://cocktailomaker.ru
-# Рецепты коктейлей, алкогольные и безалкогольные напитки
-# Индексация: только cocktailomaker.ru (vercel.app заблокирован через X-Robots-Tag в vercel.json)
-
 User-agent: *
-
-# ДОЛЖНЫ ИНДЕКСИРОВАТЬСЯ - важные SEO страницы
-Allow: /catalog
-Allow: /courses
-Allow: /course/mixology-basics
-Allow: /course/mixology-basics/module/1
-Allow: /course/mixology-basics/module/2
-Allow: /course/mixology-basics/module/3
-Allow: /recipe/
-Allow: /constructor
-Allow: /generator
-
-# НЕ ДОЛЖНЫ ИНДЕКСИРОВАТЬСЯ - личные и служебные страницы
-Disallow: /profile
-Disallow: /admin
-Disallow: /auth
 Disallow: /api/
-Disallow: /user-recipe/
 
-# Yandex specific - ВАЖНО для индексации
-User-agent: Yandex
-Allow: /
-Crawl-delay: 0.5
-Clean-param: utm_source&utm_medium&utm_campaign&yclid&gclid
-
-# Google specific  
-User-agent: Googlebot
-Allow: /
-
-# Bing specific
-User-agent: Bingbot
-Allow: /
-
-# Mail.ru bot
-User-agent: Mail.RU_Bot
-Allow: /
-
-# Sitemap location (БЕЗ www!)
+# Private pages use HTTP noindex and access control; crawlers must see noindex.
 Sitemap: https://cocktailomaker.ru/sitemap.xml
-
-# Host directive for Yandex (ГЛАВНЫЙ ДОМЕН - единственный домен для индексации)
-Host: https://cocktailomaker.ru

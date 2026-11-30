@@ -184,7 +184,7 @@ const GENERATION_MODES: Record<string, ModeConfig> = {
     name: 'Безалкогольный',
     description: 'Безалкогольный напиток, полный вкуса и аромата',
     alcoholRatio: [0, 0],
-    allowedAbvRange: [0, 0.5], // Почти 0 алкоголя
+    allowedAbvRange: [0, 0], // Только ингредиенты с указанной крепостью 0%
     ingredientCount: [3, 6],  // Минимум 3 ингредиента
     requiredCategories: ['juice', 'fruit'],  // Обязательно сок И фрукты
     preferredCategories: ['juice', 'syrup', 'fruit', 'soda', 'mixer'],
@@ -382,6 +382,7 @@ export class EnhancedCocktailGenerator {
    */
   private filterIngredientsByMode(filters: GenerationFilters, mode: ModeConfig): Ingredient[] {
     return this.ingredients.filter(ingredient => {
+      if (filters.mode === 'nonalcoholic' && (ingredient.abv == null || Number(ingredient.abv) !== 0)) return false;
       // 1. Проверяем запрещённые категории режима
       if (mode.forbiddenCategories.includes(ingredient.category)) {
         return false;

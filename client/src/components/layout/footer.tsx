@@ -26,7 +26,7 @@ export default function Footer() {
               Cocktailo
             </h3>
             <p className="text-zinc-400 leading-relaxed">
-              Современная платформа для создания уникальных коктейлей с AI-ассистентом и реалистичной 3D визуализацией
+              Каталог рецептов, подбор ингредиентов и конструктор напитков
             </p>
           </div>
           
@@ -43,20 +43,16 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6 text-neon-turquoise">Поддержка</h4>
             <ul className="space-y-3 text-zinc-400">
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Помощь</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Контакты</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">FAQ</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Обратная связь</a></li>
+              <li><a href="/articles/" className="hover:text-neon-turquoise transition-colors">Журнал</a></li>
+              <li><a href="/collections/new-year/" className="hover:text-neon-turquoise transition-colors">Новогодняя подборка</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-lg font-semibold mb-6 text-neon-turquoise">Компания</h4>
             <ul className="space-y-3 text-zinc-400">
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">О нас</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Блог</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Карьера</a></li>
-              <li><a href="#" className="hover:text-neon-turquoise transition-colors">Пресс-кит</a></li>
+              <li><a href="/about/" className="hover:text-neon-turquoise transition-colors">О проекте</a></li>
+              <li><a href="/editorial-policy/" className="hover:text-neon-turquoise transition-colors">Редакционная политика</a></li>
             </ul>
           </div>
         </div>

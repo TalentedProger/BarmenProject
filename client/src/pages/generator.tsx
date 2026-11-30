@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -11,6 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { Dice2, Crown, Bolt, Sun, Leaf, Flame, Save, Edit, Sparkles, Settings, RotateCcw, AlertCircle } from "lucide-react";
 import { useCocktailStore } from "@/store/cocktail-store";
 import { useLocation } from "wouter";
+import { parseGeneratorPreset } from "@/lib/seo-preset";
+import { trackSeoEvent } from "@/lib/seo-analytics";
 
 // Import glass images for visualization
 import shotImage from '@/assets/glass-images-new/shot.png';
@@ -150,31 +152,34 @@ const GENERATION_MODES = [
 ];
 
 export default function Generator() {
+  const [initialPreset] = useState(() => parseGeneratorPreset(window.location.search));
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [selectedMode, setSelectedMode] = useState('classic');
+  const [selectedMode, setSelectedMode] = useState<string>(initialPreset.mode || 'classic');
   const [generatedRecipe, setGeneratedRecipe] = useState<GeneratedRecipe | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(!!initialPreset.ingredientIds?.length || !!initialPreset.tastePreferences);
   const { loadRecipe } = useCocktailStore();
   const [, setLocation] = useLocation();
 
+  useEffect(() => { trackSeoEvent('generator_open', {page_type:'generator',source:initialPreset.source}); }, [initialPreset]);
+
   // Состояние фильтров
   const [filters, setFilters] = useState<GenerationFilters>({
-    mode: 'classic',
-    requiredIngredients: [],
+    mode: initialPreset.mode || 'classic',
+    requiredIngredients: initialPreset.ingredientIds || [],
     requiredCategories: [],
-    maxAlcoholContent: 50,
+    maxAlcoholContent: initialPreset.mode === 'nonalcoholic' ? 0 : 50,
     minAlcoholContent: 0,
     maxPrice: 5000,
     preferredCategories: [],
     glassType: 'any',
     complexity: 'simple',
     tastePreferences: {
-      sweet: 5,
-      sour: 5,
-      bitter: 5,
-      alcohol: 5
+      sweet: initialPreset.tastePreferences?.sweet ?? 5,
+      sour: initialPreset.tastePreferences?.sour ?? 5,
+      bitter: initialPreset.tastePreferences?.bitter ?? 5,
+      alcohol: initialPreset.tastePreferences?.alcohol ?? 5
     }
   });
 
@@ -186,6 +191,7 @@ export default function Generator() {
     onSuccess: (data) => {
       setGeneratedRecipe(data);
       setIsGenerating(false);
+      trackSeoEvent('generation_completed', {page_type:'generator',source:initialPreset.source});
       toast({
         title: "Рецепт создан!",
         description: `Попробуйте ${data.name}`,
@@ -193,6 +199,7 @@ export default function Generator() {
     },
     onError: (error: any) => {
       setIsGenerating(false);
+      trackSeoEvent('generation_failed', {page_type:'generator',source:initialPreset.source});
       // Check if it's an authentication error
       // Error message format: "401: {"error":"Authentication required"}" or "401: {"error":"Not authenticated"}"
       const errorMessage = error?.message || '';
@@ -228,6 +235,7 @@ export default function Generator() {
       return await apiRequest("POST", "/api/recipes", recipeData);
     },
     onSuccess: () => {
+      trackSeoEvent('recipe_saved', {page_type:'generator',source:initialPreset.source});
       toast({
         title: "Рецепт сохранен",
         description: "Созданный коктейль добавлен в ваш профиль",
@@ -267,6 +275,7 @@ export default function Generator() {
   });
 
   const handleGenerate = () => {
+    trackSeoEvent('generation_started', {page_type:'generator',source:initialPreset.source});
     setIsGenerating(true);
     const generationFilters = {
       ...filters,
@@ -382,16 +391,16 @@ export default function Generator() {
       <section className="pt-48 pb-16 bg-gradient-to-b from-graphite to-night-blue">
         <div className="container mx-auto px-4">
           <div className="text-center mb-24">
-            <h2 
+            <h1
               className="text-4xl md:text-5xl font-bold mb-4 text-center drop-shadow-lg"
               style={{
                   color: '#b794f4'
                 }}>
               <Dice2 className="hidden sm:inline mr-3 h-10 w-10 text-neon-purple" />
               Генератор Рецептов
-            </h2>
+            </h1>
             <p className="text-xl text-cream max-w-2xl mx-auto">
-              Позвольте искусственному интеллекту создать для вас уникальный коктейль
+              Подберите новый вариант коктейля по выбранному режиму и ингредиентам
             </p>
             <div className="max-w-3xl mx-auto mt-6">
               <div className="h-px bg-gradient-to-r from-transparent via-purple-400/50 to-transparent"></div>

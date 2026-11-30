@@ -9,6 +9,7 @@ import { useState, useEffect } from "react";
 import { getFullCocktailById, FullCocktailData } from "@/data/cocktails-full";
 import RecipeStructuredData from "@/components/RecipeStructuredData";
 import RecipeMeta from "@/components/RecipeMeta";
+import { trackSeoEvent } from "@/lib/seo-analytics";
 
 const TasteSemicircles = ({ taste }: { taste: any }) => {
   const characteristics = [
@@ -137,6 +138,7 @@ export default function RecipePage() {
   // Прокрутка страницы вверх при загрузке
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackSeoEvent('recipe_open', {page_type:'recipe',recipe_id:recipeId});
   }, [recipeId]);
 
   // Загрузка данных коктейля по ID
@@ -239,23 +241,10 @@ export default function RecipePage() {
       {/* Динамические мета-теги для SEO */}
       <RecipeMeta 
         recipe={recipe}
-        rating={{
-          average: averageRating,
-          count: reviewCount
-        }}
       />
       
       {/* Структурированные данные для SEO */}
-      <RecipeStructuredData 
-        recipe={recipe}
-        rating={{
-          average: averageRating,
-          count: reviewCount
-        }}
-        author="Cocktailo Maker"
-        prepTime="PT5M"
-        totalTime="PT10M"
-      />
+      <RecipeStructuredData recipe={recipe} />
       
       <div className="absolute top-6 left-6 z-20 md:top-6 md:left-6">
         <Button

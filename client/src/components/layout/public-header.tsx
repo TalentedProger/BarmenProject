@@ -10,6 +10,7 @@ export default function PublicHeader() {
     { href: "/generator", label: "Генератор" },
     { href: "/catalog", label: "Каталог" },
     { href: "/courses", label: "Курсы" },
+    { href: "/articles/", label: "Журнал" },
   ];
 
   return (
@@ -19,12 +20,14 @@ export default function PublicHeader() {
           <Link href="/">
             <div className="flex items-center space-x-3 cursor-pointer">
               <Martini className="text-electric text-2xl" />
-              <h1 className="text-xl font-bold text-platinum whitespace-nowrap" translate="no">Cocktailo Maker</h1>
+              <span className="text-xl font-bold text-platinum whitespace-nowrap" translate="no">Cocktailo Maker</span>
             </div>
           </Link>
 
           <div className="hidden md:flex items-center space-x-2">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.href === '/articles/' ? (
+              <a key={item.href} href={item.href} className="px-3 py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors">{item.label}</a>
+            ) : (
               <Link key={item.href} href={item.href}>
                 <a className="px-3 py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors">
                   {item.label}
@@ -49,7 +52,9 @@ export default function PublicHeader() {
                   onClick={() => setIsMenuOpen(false)}
                 />
                 <div className="absolute right-0 mt-2 w-48 rounded-xl border border-white/10 bg-graphite backdrop-blur-md p-2 shadow-xl z-50">
-                  {navItems.map((item) => (
+                  {navItems.map((item) => item.href === '/articles/' ? (
+                    <a key={item.href} href={item.href} className="block px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-colors" onClick={() => setIsMenuOpen(false)}>{item.label}</a>
+                  ) : (
                     <Link key={item.href} href={item.href}>
                       <a 
                         className="block px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-colors"

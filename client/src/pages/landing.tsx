@@ -95,6 +95,17 @@ export default function Landing() {
       {/* Hero загружается сразу - критически важен для первого экрана */}
       <HeroSection onGetStarted={() => { window.location.href = "/constructor"; }} />
 
+      <section className="container mx-auto px-6 py-10" aria-labelledby="seasonal-heading">
+        <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-graphite to-charcoal p-6 md:p-8">
+          <h2 id="seasonal-heading" className="text-2xl font-bold text-neon-turquoise mb-3">Идеи к Новому году 2027</h2>
+          <p className="text-cream max-w-2xl mb-4">Готовые рецепты, инструкция по планированию праздничной карты напитков и подбор варианта без алкоголя.</p>
+          <div className="flex flex-wrap gap-5">
+            <a href="/collections/new-year/" className="text-neon-turquoise underline underline-offset-4">Открыть новогоднюю подборку</a>
+            <a href="/articles/" className="text-neon-purple underline underline-offset-4">Читать журнал</a>
+          </div>
+        </div>
+      </section>
+
       {/* Остальные секции загружаем лениво с обработкой ошибок */}
       <SectionErrorBoundary fallback={<ErrorFallback sectionName="Функции" />}>
         <Suspense fallback={<SectionLoader />}>

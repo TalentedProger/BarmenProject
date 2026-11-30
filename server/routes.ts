@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated, optionalAuth } from "./auth";
 import { generateEnhancedRecipe, AVAILABLE_MODES } from "./cocktail-generator-enhanced";
 import { registerAdminRoutes } from "./admin-routes";
+import { adminAuth, requireAdmin } from "./admin-middleware";
 import { 
   insertIngredientSchema,
   insertGlassTypeSchema,
@@ -13,6 +14,23 @@ import {
   insertRecipeRatingSchema
 } from "@shared/schema";
 import { z } from "zod";
+
+const generationInputSchema = z.object({
+  mode: z.string().refine(value => AVAILABLE_MODES.some(mode => mode.id === value), 'Unknown generation mode').default('classic'),
+  requiredIngredients: z.array(z.number().int().positive()).max(10).optional(),
+  requiredCategories: z.array(z.string().max(50)).max(10).optional(),
+  excludedIngredients: z.array(z.number().int().positive()).max(50).optional(),
+  excludedSubtypes: z.array(z.string().max(50)).max(50).optional(),
+  excludedCategories: z.array(z.string().max(50)).max(20).optional(),
+  maxAlcoholContent: z.number().min(0).max(100).optional(),
+  minAlcoholContent: z.number().min(0).max(100).optional(),
+  maxPrice: z.number().min(0).max(1000000).optional(),
+  preferredCategories: z.array(z.string().max(50)).max(20).optional(),
+  preferredSubtypes: z.array(z.string().max(50)).max(50).optional(),
+  glassType: z.string().max(50).optional(),
+  complexity: z.enum(['simple','medium','complex']).optional(),
+  tastePreferences: z.object({ sweet:z.number().min(0).max(10).optional(), sour:z.number().min(0).max(10).optional(), bitter:z.number().min(0).max(10).optional(), alcohol:z.number().min(0).max(10).optional() }).optional(),
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Google OAuth authentication
@@ -72,7 +90,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/ingredients', async (req, res) => {
+  app.post('/api/ingredients', adminAuth, requireAdmin, async (req, res) => {
     try {
       const ingredient = insertIngredientSchema.parse(req.body);
       const newIngredient = await storage.createIngredient(ingredient);
@@ -108,7 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/glass-types', async (req, res) => {
+  app.post('/api/glass-types', adminAuth, requireAdmin, async (req, res) => {
     try {
       const glassType = insertGlassTypeSchema.parse(req.body);
       const newGlassType = await storage.createGlassType(glassType);
@@ -230,13 +248,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put('/api/recipes/:id', async (req: any, res) => {
+  app.put('/api/recipes/:id', isAuthenticated, async (req: any, res) => {
     try {
       const recipe = await storage.getRecipe(req.params.id);
       
       if (!recipe) {
         return res.status(404).json({ message: "Recipe not found" });
       }
+      if (recipe.createdBy !== req.user?.id) return res.status(403).json({ message: 'Not allowed to update this recipe' });
       
       const updateData = insertRecipeSchema.partial().parse(req.body);
       const updatedRecipe = await storage.updateRecipe(req.params.id, updateData);
@@ -259,13 +278,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/recipes/:id', async (req: any, res) => {
+  app.delete('/api/recipes/:id', isAuthenticated, async (req: any, res) => {
     try {
       const recipe = await storage.getRecipe(req.params.id);
       
       if (!recipe) {
         return res.status(404).json({ message: "Recipe not found" });
       }
+      if (recipe.createdBy !== req.user?.id) return res.status(403).json({ message: 'Not allowed to delete this recipe' });
       
       await storage.deleteRecipe(req.params.id);
       res.status(204).send();
@@ -467,6 +487,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Enhanced recipe generator with filters
   app.post('/api/recipes/generate', async (req, res) => {
     try {
+      const parsed = generationInputSchema.safeParse(req.body);
+      if (!parsed.success) return res.status(400).json({ message: 'Invalid generation filters', errors: parsed.error.issues });
       const { 
         mode = 'classic',
         requiredIngredients,
@@ -482,11 +504,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         glassType,
         complexity,
         tastePreferences
-      } = req.body;
+      } = parsed.data;
       
       // Get all ingredients and glass types
       const ingredients = await storage.getIngredients();
       const glassTypes = await storage.getGlassTypes();
+      if (requiredIngredients?.some(id => !ingredients.some(item => item.id === id))) {
+        return res.status(400).json({ message: 'Unknown required ingredient' });
+      }
+      if (mode === 'nonalcoholic' && requiredIngredients?.some(id => {
+        const item = ingredients.find(x => x.id === id);
+        return !item || item.abv == null || Number(item.abv) !== 0 || item.category === 'alcohol' || item.category === 'bitter';
+      })) {
+        return res.status(400).json({ message: 'Alcoholic ingredient is incompatible with nonalcoholic mode' });
+      }
       
       // Generate recipe with enhanced algorithm
       const generatedRecipe = generateEnhancedRecipe(ingredients, glassTypes, mode, {
@@ -504,6 +535,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         complexity,
         tastePreferences
       });
+      if (mode === 'nonalcoholic' && generatedRecipe.ingredients.some(item => item.ingredient.abv == null || Number(item.ingredient.abv) !== 0)) {
+        throw new Error('Nonalcoholic mode returned an ingredient with unknown or nonzero ABV');
+      }
       
       res.json(generatedRecipe);
     } catch (error: any) {
@@ -520,13 +554,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Force seed database endpoint (protected, requires secret key)
-  app.post('/api/admin/force-seed', async (req, res) => {
+  app.post('/api/admin/force-seed', adminAuth, requireAdmin, async (req, res) => {
     const { secret } = req.body;
     
     // Simple secret protection - use env var or default
-    const adminSecret = process.env.ADMIN_SEED_SECRET || 'cocktailo-force-seed-2024';
+    const adminSecret = process.env.ADMIN_SEED_SECRET;
     
-    if (secret !== adminSecret) {
+    if (!adminSecret || secret !== adminSecret) {
       return res.status(403).json({ error: 'Invalid secret' });
     }
     

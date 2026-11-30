@@ -78,8 +78,20 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  // Serve the SPA shell only for its actual client routes. Unknown paths must
+  // retain HTTP 404, including misspelled article and recipe URLs.
+  const spaPaths = new Set([
+    '/auth', '/home', '/profile', '/favorites', '/admin',
+    '/courses', '/course/mixology-basics', '/course/mixology-basics/module/1',
+  ]);
+  app.use('*', (req, res) => {
+    const pathname = req.originalUrl.split('?')[0];
+    if (spaPaths.has(pathname) || /^\/user-recipe\/[a-zA-Z0-9-]+$/.test(pathname)) {
+      if (['/auth','/home','/profile','/favorites','/admin'].includes(pathname) || pathname.startsWith('/user-recipe/')) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
+      return res.sendFile(path.resolve(distPath, 'index.html'));
+    }
+    res.status(404).send('Not found');
   });
 }

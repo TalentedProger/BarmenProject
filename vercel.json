@@ -199,6 +199,33 @@
       ]
     },
     {
+      "source": "/auth",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/home",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/home/mobile",
       "headers": [
         {
@@ -270,7 +297,39 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api/|robots.txt|sitemap.xml|yandex_|favicon|manifest|.*\\.png|.*\\.svg|.*\\.html$).*)",
+      "source": "/auth",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/favorites",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/user-recipe/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/courses",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/course/mixology-basics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/course/mixology-basics/module/1",
       "destination": "/index.html"
     }
   ],

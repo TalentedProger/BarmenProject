@@ -1,39 +1,14 @@
-import { memo, useState, useCallback } from "react";
+import { memo } from "react";
 import { Martini } from "lucide-react";
 
-const validateEmail = (email: string): boolean => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-};
-
 const FooterSection = memo(() => {
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState("");
-
-  const handleEmailSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    setEmailError("");
-    
-    if (!email.trim()) {
-      setEmailError("Введите email адрес");
-      return;
-    }
-    
-    if (!validateEmail(email)) {
-      setEmailError("Введите корректный email адрес");
-      return;
-    }
-    
-    console.log("Подписка на email:", email);
-    alert("Спасибо за подписку!");
-    setEmail("");
-  }, [email]);
 
   const links = [
-    { label: 'О проекте', href: '/about' },
+    { label: 'О проекте', href: '/about/' },
     { label: 'Курсы', href: '/courses' },
-    { label: 'Мобильное приложение', href: '/mobile' },
-    { label: 'Контакты', href: '/contact' }
+    { label: 'Журнал', href: '/articles/' },
+    { label: 'Новогодняя подборка', href: '/collections/new-year/' },
+    { label: 'Редакционная политика', href: '/editorial-policy/' }
   ];
 
   return (
@@ -98,7 +73,7 @@ const FooterSection = memo(() => {
                 <svg className="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
                 </svg>
-                <span>Cocktailo создан с любовью барменами для барменов</span>
+                <span>Каталог рецептов и инструменты для создания напитков</span>
               </div>
             </div>
 
@@ -118,36 +93,9 @@ const FooterSection = memo(() => {
             </div>
 
             <div className="space-y-6">
-              <h4 className="text-lg font-semibold text-white mb-4">Будь в курсе новых рецептов и фишек</h4>
-              
-              <form className="space-y-4" onSubmit={handleEmailSubmit}>
-                <div className="space-y-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Введи свой email"
-                    className={`w-full px-4 py-3 bg-slate-900/50 border rounded-lg text-white placeholder-zinc-500 focus:ring-1 focus:outline-none transition-all duration-300 ${
-                      emailError 
-                        ? 'border-red-500 focus:border-red-400 focus:ring-red-400' 
-                        : 'border-slate-700 focus:border-cyan-400 focus:ring-cyan-400'
-                    }`}
-                    style={{
-                      backdropFilter: 'blur(10px)',
-                    }}
-                  />
-                  {emailError && (
-                    <p className="text-red-400 text-xs pl-1">{emailError}</p>
-                  )}
-                </div>
-                
-                <button
-                  type="submit"
-                  className="w-full px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-400 hover:to-purple-500 transition-all duration-300 transform hover:scale-105"
-                >
-                  Подписаться
-                </button>
-              </form>
+              <h4 className="text-lg font-semibold text-white mb-4">Новые материалы</h4>
+              <p className="text-zinc-400 mb-4">Читайте инструкции по ингредиентам и созданию напитков.</p>
+              <a href="/articles/" className="inline-block px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:from-cyan-400 hover:to-purple-500 transition-all duration-300">Открыть журнал</a>
             </div>
           </div>
 
@@ -157,8 +105,8 @@ const FooterSection = memo(() => {
                 © 2025 Cocktailo. Все права защищены.
               </p>
               <div className="flex space-x-6 text-zinc-500 text-sm">
-                <a href="/privacy" className="hover:text-cyan-300 transition-colors">Конфиденциальность</a>
-                <a href="/terms" className="hover:text-cyan-300 transition-colors">Условия использования</a>
+                <a href="/about/" className="hover:text-cyan-300 transition-colors">О проекте</a>
+                <a href="/editorial-policy/" className="hover:text-cyan-300 transition-colors">Редакционная политика</a>
               </div>
             </div>
           </div>

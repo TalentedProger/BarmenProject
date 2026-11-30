@@ -18,8 +18,10 @@ import { Save, RotateCcw, Share2, AlertCircle, GlassWater, FileText, Martini } f
 import { useCocktailStore } from "@/store/cocktail-store";
 import { generateCocktailName, validateCocktailIngredients, calculateCocktailStats } from "@/lib/cocktail-utils";
 import { useState, useEffect } from "react";
+import { trackSeoEvent } from "@/lib/seo-analytics";
 
 export default function Constructor() {
+  useEffect(() => { trackSeoEvent('builder_open', {page_type:'builder'}); }, []);
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
@@ -50,6 +52,7 @@ export default function Constructor() {
       return await apiRequest("POST", "/api/recipes", recipeData);
     },
     onSuccess: () => {
+      trackSeoEvent('recipe_saved', {page_type:'builder'});
       toast({
         title: "Рецепт сохранен",
         description: "Ваш коктейль успешно сохранен в каталог",
@@ -224,9 +227,9 @@ export default function Constructor() {
                 />
               </div>
             </div>
-            <h2 className="text-4xl font-bold mb-4 text-white">
+            <h1 className="text-4xl font-bold mb-4 text-white">
               Конструктор Коктейлей
-            </h2>
+            </h1>
             <p className="text-xl text-zinc max-w-2xl mx-auto mb-6">
               Создавайте уникальные напитки слой за слоем с автоматическим расчетом параметров
             </p>

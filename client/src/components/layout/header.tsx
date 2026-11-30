@@ -20,14 +20,17 @@ const navItems = [
   { href: '/', label: 'Главная', hideBelowLg: true },
   { href: '/constructor', label: 'Конструктор', hideBelowLg: false },
   { href: '/generator', label: 'Генератор', hideBelowLg: false },
-  { href: '/catalog', label: 'Каталог', hideBelowLg: false }
+  { href: '/catalog', label: 'Каталог', hideBelowLg: false },
+  { href: '/articles/', label: 'Журнал', hideBelowLg: true }
 ] as const;
 
 // Мемоизированный компонент навигации
-const NavItems = memo(({ currentPath }: { currentPath: string }) => (
+const NavItems = memo(({ currentPath, mobile = false }: { currentPath: string; mobile?: boolean }) => (
   <>
     {navItems.map((item) => (
-      <Link key={item.href} href={item.href}>
+      item.href === '/articles/' ? (
+        <a key={item.href} href={item.href} className={`${mobile ? 'inline-flex' : 'hidden lg:inline-flex'} px-4 py-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors`}>{item.label}</a>
+      ) : <Link key={item.href} href={item.href}>
         <Button variant="ghost" className={`text-white/70 hover:text-white hover:bg-white/5 transition-colors duration-150 rounded-lg ${
           currentPath === item.href ? 'bg-white/10 text-white' : ''
         } ${item.hideBelowLg ? 'hidden lg:inline-flex' : ''}`}>
@@ -89,7 +92,7 @@ function Header({ useProfileDropdown = true }: HeaderProps) {
           <Link href="/">
             <div className="flex items-center space-x-3 cursor-pointer">
               <Martini className="text-electric text-2xl" style={{ width: '24px', height: '24px' }} />
-              <h1 className="text-xl font-bold text-platinum whitespace-nowrap" translate="no">Cocktailo Maker</h1>
+              <span className="text-xl font-bold text-platinum whitespace-nowrap" translate="no">Cocktailo Maker</span>
             </div>
           </Link>
           
@@ -218,7 +221,7 @@ function Header({ useProfileDropdown = true }: HeaderProps) {
                     </div>
                   )}
                   
-                  <NavItems currentPath={location} />
+                  <NavItems currentPath={location} mobile />
                   {/* Mobile Auth Buttons */}
                   <div className="pt-4 border-t border-white/20">
                     {isLoading ? (

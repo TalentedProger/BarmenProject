@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { trackSeoEvent } from "@/lib/seo-analytics";
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
@@ -70,6 +71,7 @@ export default function Auth() {
       return response.json();
     },
     onSuccess: () => {
+      trackSeoEvent('registration_completed', {page_type:'auth'});
       toast({
         title: "Регистрация успешна!",
         description: "Добро пожаловать в Cocktailo Maker!",

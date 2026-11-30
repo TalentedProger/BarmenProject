@@ -261,12 +261,12 @@ export default function Catalog() {
       <section className="pt-48 pb-16 bg-gradient-to-b from-night-blue to-charcoal">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-neon-amber via-yellow-400 to-neon-amber bg-clip-text text-transparent" 
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-neon-amber via-yellow-400 to-neon-amber bg-clip-text text-transparent"
                 style={{ textShadow: '0 0 20px rgba(255, 193, 7, 0.5), 0 0 40px rgba(255, 193, 7, 0.3)' }}>
               Каталог Рецептов
-            </h2>
+            </h1>
             <p className="text-lg md:text-xl text-cream max-w-2xl mx-auto">
-              Откройте для себя тысячи проверенных рецептов от профессиональных барменов
+              Выберите напиток из каталога и изучите его состав и приготовление
             </p>
           </div>
           {/* Search and Filters */}

@@ -6569,8 +6569,8 @@ var GENERATION_MODES = {
     name: "\u0411\u0435\u0437\u0430\u043B\u043A\u043E\u0433\u043E\u043B\u044C\u043D\u044B\u0439",
     description: "\u0411\u0435\u0437\u0430\u043B\u043A\u043E\u0433\u043E\u043B\u044C\u043D\u044B\u0439 \u043D\u0430\u043F\u0438\u0442\u043E\u043A, \u043F\u043E\u043B\u043D\u044B\u0439 \u0432\u043A\u0443\u0441\u0430 \u0438 \u0430\u0440\u043E\u043C\u0430\u0442\u0430",
     alcoholRatio: [0, 0],
-    allowedAbvRange: [0, 0.5],
-    // Почти 0 алкоголя
+    allowedAbvRange: [0, 0],
+    // Только ингредиенты с указанной крепостью 0%
     ingredientCount: [3, 6],
     // Минимум 3 ингредиента
     requiredCategories: ["juice", "fruit"],
@@ -6739,6 +6739,7 @@ var EnhancedCocktailGenerator = class {
    */
   filterIngredientsByMode(filters, mode) {
     return this.ingredients.filter((ingredient) => {
+      if (filters.mode === "nonalcoholic" && (ingredient.abv == null || Number(ingredient.abv) !== 0)) return false;
       if (mode.forbiddenCategories.includes(ingredient.category)) {
         return false;
       }
@@ -7575,7 +7576,25 @@ function registerAdminRoutes(app2) {
 }
 
 // server/routes.ts
+init_admin_middleware();
 init_schema();
+import { z as z3 } from "zod";
+var generationInputSchema = z3.object({
+  mode: z3.string().refine((value) => AVAILABLE_MODES.some((mode) => mode.id === value), "Unknown generation mode").default("classic"),
+  requiredIngredients: z3.array(z3.number().int().positive()).max(10).optional(),
+  requiredCategories: z3.array(z3.string().max(50)).max(10).optional(),
+  excludedIngredients: z3.array(z3.number().int().positive()).max(50).optional(),
+  excludedSubtypes: z3.array(z3.string().max(50)).max(50).optional(),
+  excludedCategories: z3.array(z3.string().max(50)).max(20).optional(),
+  maxAlcoholContent: z3.number().min(0).max(100).optional(),
+  minAlcoholContent: z3.number().min(0).max(100).optional(),
+  maxPrice: z3.number().min(0).max(1e6).optional(),
+  preferredCategories: z3.array(z3.string().max(50)).max(20).optional(),
+  preferredSubtypes: z3.array(z3.string().max(50)).max(50).optional(),
+  glassType: z3.string().max(50).optional(),
+  complexity: z3.enum(["simple", "medium", "complex"]).optional(),
+  tastePreferences: z3.object({ sweet: z3.number().min(0).max(10).optional(), sour: z3.number().min(0).max(10).optional(), bitter: z3.number().min(0).max(10).optional(), alcohol: z3.number().min(0).max(10).optional() }).optional()
+});
 async function registerRoutes(app2) {
   await setupAuth(app2);
   app2.get("/api/auth/user", optionalAuth, async (req, res) => {
@@ -7618,7 +7637,7 @@ async function registerRoutes(app2) {
       res.status(500).json({ message: "Failed to fetch ingredients" });
     }
   });
-  app2.post("/api/ingredients", async (req, res) => {
+  app2.post("/api/ingredients", adminAuth, requireAdmin, async (req, res) => {
     try {
       const ingredient = insertIngredientSchema.parse(req.body);
       const newIngredient = await storage.createIngredient(ingredient);
@@ -7650,7 +7669,7 @@ async function registerRoutes(app2) {
       res.status(500).json({ message: "Failed to fetch glass type" });
     }
   });
-  app2.post("/api/glass-types", async (req, res) => {
+  app2.post("/api/glass-types", adminAuth, requireAdmin, async (req, res) => {
     try {
       const glassType = insertGlassTypeSchema.parse(req.body);
       const newGlassType = await storage.createGlassType(glassType);
@@ -7753,12 +7772,13 @@ async function registerRoutes(app2) {
       res.status(500).json({ message: error.message || "Failed to create recipe" });
     }
   });
-  app2.put("/api/recipes/:id", async (req, res) => {
+  app2.put("/api/recipes/:id", isAuthenticated, async (req, res) => {
     try {
       const recipe = await storage.getRecipe(req.params.id);
       if (!recipe) {
         return res.status(404).json({ message: "Recipe not found" });
       }
+      if (recipe.createdBy !== req.user?.id) return res.status(403).json({ message: "Not allowed to update this recipe" });
       const updateData = insertRecipeSchema.partial().parse(req.body);
       const updatedRecipe = await storage.updateRecipe(req.params.id, updateData);
       if (req.body.ingredients && Array.isArray(req.body.ingredients)) {
@@ -7776,12 +7796,13 @@ async function registerRoutes(app2) {
       res.status(500).json({ message: "Failed to update recipe" });
     }
   });
-  app2.delete("/api/recipes/:id", async (req, res) => {
+  app2.delete("/api/recipes/:id", isAuthenticated, async (req, res) => {
     try {
       const recipe = await storage.getRecipe(req.params.id);
       if (!recipe) {
         return res.status(404).json({ message: "Recipe not found" });
       }
+      if (recipe.createdBy !== req.user?.id) return res.status(403).json({ message: "Not allowed to delete this recipe" });
       await storage.deleteRecipe(req.params.id);
       res.status(204).send();
     } catch (error) {
@@ -7938,6 +7959,8 @@ async function registerRoutes(app2) {
   });
   app2.post("/api/recipes/generate", async (req, res) => {
     try {
+      const parsed = generationInputSchema.safeParse(req.body);
+      if (!parsed.success) return res.status(400).json({ message: "Invalid generation filters", errors: parsed.error.issues });
       const {
         mode = "classic",
         requiredIngredients,
@@ -7953,9 +7976,18 @@ async function registerRoutes(app2) {
         glassType,
         complexity,
         tastePreferences
-      } = req.body;
+      } = parsed.data;
       const ingredients2 = await storage.getIngredients();
       const glassTypes2 = await storage.getGlassTypes();
+      if (requiredIngredients?.some((id) => !ingredients2.some((item) => item.id === id))) {
+        return res.status(400).json({ message: "Unknown required ingredient" });
+      }
+      if (mode === "nonalcoholic" && requiredIngredients?.some((id) => {
+        const item = ingredients2.find((x) => x.id === id);
+        return !item || item.abv == null || Number(item.abv) !== 0 || item.category === "alcohol" || item.category === "bitter";
+      })) {
+        return res.status(400).json({ message: "Alcoholic ingredient is incompatible with nonalcoholic mode" });
+      }
       const generatedRecipe = generateEnhancedRecipe(ingredients2, glassTypes2, mode, {
         requiredIngredients,
         requiredCategories,
@@ -7971,6 +8003,9 @@ async function registerRoutes(app2) {
         complexity,
         tastePreferences
       });
+      if (mode === "nonalcoholic" && generatedRecipe.ingredients.some((item) => item.ingredient.abv == null || Number(item.ingredient.abv) !== 0)) {
+        throw new Error("Nonalcoholic mode returned an ingredient with unknown or nonzero ABV");
+      }
       res.json(generatedRecipe);
     } catch (error) {
       console.error("Error generating recipe:", error);
@@ -7982,10 +8017,10 @@ async function registerRoutes(app2) {
   app2.get("/api/recipes/generation-modes", async (req, res) => {
     res.json(AVAILABLE_MODES);
   });
-  app2.post("/api/admin/force-seed", async (req, res) => {
+  app2.post("/api/admin/force-seed", adminAuth, requireAdmin, async (req, res) => {
     const { secret } = req.body;
-    const adminSecret = process.env.ADMIN_SEED_SECRET || "cocktailo-force-seed-2024";
-    if (secret !== adminSecret) {
+    const adminSecret = process.env.ADMIN_SEED_SECRET;
+    if (!adminSecret || secret !== adminSecret) {
       return res.status(403).json({ error: "Invalid secret" });
     }
     try {
