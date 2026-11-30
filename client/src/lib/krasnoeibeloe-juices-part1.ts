@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_JUICES_PART1: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_JUICES_PART1: Partial<CatalogIngredient>[] = [
   { name: "Нектар мультифрукт 1.93л", category: "juice", color: "#FF8C00", abv: 0, pricePerLiter: 41, volume: 1930, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/nektary/nektar_multifruktovyy_divnyy_sad_2/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Сок Крал Гранатовый 1л", category: "juice", color: "#8B0000", abv: 0, pricePerLiter: 150, volume: 1000, tasteProfile: { sweet: 6, sour: 5, bitter: 1, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/soki/__445/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Нектар Добрый Мультифрукт 2л", category: "juice", color: "#FF8C00", abv: 0, pricePerLiter: 55, volume: 2000, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/nektary/24646-nektar-dobryy-multifrukt-2-0-6/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

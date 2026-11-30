@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 import { KRASNOEIBELOE_JUICES_PART1 } from "./krasnoeibeloe-juices-part1";
 import { KRASNOEIBELOE_JUICES_PART2 } from "./krasnoeibeloe-juices-part2";
 
@@ -11,7 +11,7 @@ import { KRASNOEIBELOE_JUICES_PART2 } from "./krasnoeibeloe-juices-part2";
  * Добавлены изображения товаров (placeholder)
  */
 
-export const KRASNOEIBELOE_JUICES: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_JUICES: Partial<CatalogIngredient>[] = [
   ...KRASNOEIBELOE_JUICES_PART1,
   ...KRASNOEIBELOE_JUICES_PART2
 ];

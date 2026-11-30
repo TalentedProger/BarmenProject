@@ -298,7 +298,6 @@ export default function IngredientRecommendations() {
               <Select 
                 value={selectedSubtype || undefined} 
                 onValueChange={(value) => setSelectedSubtype(value === "all" ? "" : value)} 
-                modal={false}
               >
                 <SelectTrigger className="w-full bg-gradient-to-r from-purple-900/40 to-blue-900/40 border-purple-500/30 text-white hover:border-purple-400/50 focus:border-neon-turquoise focus:ring-2 focus:ring-neon-turquoise/20 transition-all duration-300 pr-3">
                   <SelectValue placeholder="Все типы" />

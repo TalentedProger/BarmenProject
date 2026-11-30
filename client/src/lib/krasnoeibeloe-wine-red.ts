@@ -1,8 +1,8 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 // Красное вино с сайта Красное&Белое
 // Страницы 1-4 фильтра по красному вину (объем 0.37-1л, крепость 8-15%)
-export const KRASNOEIBELOE_WINE_RED: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WINE_RED: Partial<CatalogIngredient>[] = [
   // Страница 1
   { name: "Вино Кьянти Ризерва красное полусухое", category: "alcohol", subtype: "Вино красное", color: "#8B0000", abv: 13, pricePerLiter: 1467, volume: 750, tasteProfile: { sweet: 2, sour: 4, bitter: 2, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_kyanti_rizerva_kr_p_sukh/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Вино Коэльо Бранко красное сухое", category: "alcohol", subtype: "Вино красное", color: "#722F37", abv: 13, pricePerLiter: 1067, volume: 375, tasteProfile: { sweet: 1, sour: 4, bitter: 3, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_koelo_branko_krasnoe_sukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

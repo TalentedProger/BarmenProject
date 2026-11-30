@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_BEER: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_BEER: Partial<CatalogIngredient>[] = [
   // === Импортное пиво ===
   { name: "Пиво Белорусское светлое 0.5л", category: "alcohol", subtype: "Пиво", color: "#FFD700", abv: 4.2, pricePerLiter: 100, volume: 500, tasteProfile: { sweet: 3, sour: 2, bitter: 5, alcohol: 4 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/importnoe_pivo/pivo_belorusskoe_svetloe_filtrovannoe_st/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Пиво Штайнингер Пилс 0.5л", category: "alcohol", subtype: "Пиво", color: "#FFD700", abv: 4.8, pricePerLiter: 180, volume: 500, tasteProfile: { sweet: 2, sour: 2, bitter: 6, alcohol: 5 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/importnoe_pivo/pivo_shtayninger_pils_svetloe_filtrovannoe_zh_b/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

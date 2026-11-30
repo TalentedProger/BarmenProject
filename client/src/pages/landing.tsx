@@ -1,4 +1,4 @@
-import { lazy, Suspense, Component, ReactNode } from "react";
+import { lazy, Suspense, Component, ReactNode, type ComponentType } from "react";
 import { Button } from "@/components/ui/button";
 
 // Синхронные компоненты - критически важные для первого рендера
@@ -6,32 +6,32 @@ import Header from "@/components/layout/header";
 import HeroSection from "@/components/landing/HeroSection";
 
 // Остальные секции загружаем лениво с обработкой ошибок
-const FeaturesSection = lazy(() => 
+const FeaturesSection = lazy<ComponentType>(() =>
   import("@/components/landing/FeaturesSection")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Функции" /> }))
 );
 
-const PopularRecipesSection = lazy(() => 
+const PopularRecipesSection = lazy<ComponentType>(() =>
   import("@/components/PopularRecipesSection")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Популярные рецепты" /> }))
 );
 
-const CoursesSection = lazy(() => 
+const CoursesSection = lazy<ComponentType>(() =>
   import("@/components/landing/courses-section")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Курсы" /> }))
 );
 
-const NewsletterSection = lazy(() => 
+const NewsletterSection = lazy<ComponentType>(() =>
   import("@/components/landing/NewsletterSection")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Новости" /> }))
 );
 
-const MobileAppSection = lazy(() => 
+const MobileAppSection = lazy<ComponentType>(() =>
   import("@/components/landing/MobileAppSection")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Мобильное приложение" /> }))
 );
 
-const FooterSection = lazy(() => 
+const FooterSection = lazy<ComponentType>(() =>
   import("@/components/landing/FooterSection")
     .catch(() => ({ default: () => <ErrorFallback sectionName="Подвал" /> }))
 );

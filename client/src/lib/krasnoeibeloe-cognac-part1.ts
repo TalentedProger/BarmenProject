@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_COGNAC_PART1: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_COGNAC_PART1: Partial<CatalogIngredient>[] = [
   // === Страница 1 ===
   { name: "Коньяк Кизляр 3 года 0.25л", category: "alcohol", subtype: "Коньяк", color: "#D2691E", abv: 40, pricePerLiter: 400, volume: 250, tasteProfile: { sweet: 5, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/konyak_armanyak_brendi/konyak/konyak_kizlyar_3_goda/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Коньяк Лезгинка 5 лет 0.5л", category: "alcohol", subtype: "Коньяк", color: "#8B4513", abv: 40, pricePerLiter: 500, volume: 500, tasteProfile: { sweet: 6, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/konyak_armanyak_brendi/konyak/konyak_lezginka_pyatiletniy/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

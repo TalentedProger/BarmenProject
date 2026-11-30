@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_WHISKEY_PART3: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WHISKEY_PART3: Partial<CatalogIngredient>[] = [
   // === Страница 3 ===
   { name: "Напиток спиртной Нобл Стаг Яблоко", category: "alcohol", subtype: "Виски", color: "#90EE90", abv: 35, pricePerLiter: 700, volume: 500, tasteProfile: { sweet: 7, sour: 3, bitter: 2, alcohol: 6 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/napitok_spirtnoy_nobl_stag_yabloko/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Настойка Фоулерс Вишня на основе виски", category: "alcohol", subtype: "Виски", color: "#8B0000", abv: 35, pricePerLiter: 714, volume: 700, tasteProfile: { sweet: 7, sour: 2, bitter: 2, alcohol: 6 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/nastoyka_foulers_vishnya_na_osnove_viski_polusladkaya/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_COCKTAILS: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_COCKTAILS: Partial<CatalogIngredient>[] = [
   { name: "Напиток пивной Мистер Крафт Манго Маракуйя Ананас", category: "soda", subtype: "Коктейли", color: "#FFA500", abv: 6, pricePerLiter: 143, volume: 420, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/energetiki_kokteyli/__7/pivnoy_napitok_mister_kraft_paster_so_vkusom_mango_marakuyi_i_ananasa_st/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток пивной Регстаерс джин тоник лимон лайм", category: "soda", subtype: "Коктейли", color: "#FFFF99", abv: 7, pricePerLiter: 140, volume: 430, tasteProfile: { sweet: 5, sour: 5, bitter: 2, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/energetiki_kokteyli/__7/__2049/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток пивной Пик Ап черная смородина", category: "soda", subtype: "Коктейли", color: "#663399", abv: 7, pricePerLiter: 140, volume: 430, tasteProfile: { sweet: 6, sour: 4, bitter: 0, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/energetiki_kokteyli/__7/napitok_pivnoy_pik_ap_chernaya_smorodina/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

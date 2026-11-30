@@ -10,9 +10,10 @@ interface RecipeCardProps {
   onFavorite?: (recipeId: string) => void;
   onView?: (recipeId: string) => void;
   isFavorite?: boolean;
+  className?: string;
 }
 
-export default function RecipeCard({ recipe, onFavorite, onView, isFavorite = false }: RecipeCardProps) {
+export default function RecipeCard({ recipe, onFavorite, onView, isFavorite = false, className = "" }: RecipeCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
@@ -45,7 +46,7 @@ export default function RecipeCard({ recipe, onFavorite, onView, isFavorite = fa
 
   return (
     <Card 
-      className="glass-effect border-none hover:scale-[1.02] transition-all duration-500 cursor-pointer overflow-hidden"
+      className={`glass-effect border-none hover:scale-[1.02] transition-all duration-500 cursor-pointer overflow-hidden ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={handleViewClick}
@@ -58,10 +59,10 @@ export default function RecipeCard({ recipe, onFavorite, onView, isFavorite = fa
         </h3>
         <div className="absolute bottom-4 left-4 right-4">
           <div className="flex items-center justify-between">
-            <Badge className={`${getCategoryColor(recipe.category)} text-night-blue`}>
+            <Badge className={`${getCategoryColor(recipe.category ?? "")} text-night-blue`}>
               {recipe.category}
             </Badge>
-            <Badge className={`${getDifficultyColor(recipe.difficulty)} text-white`}>
+            <Badge className={`${getDifficultyColor(recipe.difficulty ?? "")} text-white`}>
               {recipe.difficulty}
             </Badge>
           </div>

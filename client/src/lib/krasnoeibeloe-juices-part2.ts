@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_JUICES_PART2: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_JUICES_PART2: Partial<CatalogIngredient>[] = [
   { name: "Сок Мой зеленое яблоко 0.2л", category: "juice", color: "#90EE90", abv: 0, pricePerLiter: 150, volume: 200, tasteProfile: { sweet: 6, sour: 4, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/soki/sok_moy_zelenoe_yabloko/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Нектар Сады Придонья черешня", category: "juice", color: "#8B0000", abv: 0, pricePerLiter: 79, volume: 950, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/nektary/nektar_sady_pridonya_chereshnya_aroniya/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток Добрый Апельсин 2л", category: "juice", color: "#FFA500", abv: 0, pricePerLiter: 55, volume: 2000, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/soki/napitok_sokosoderzhashchiy_dobryy_apelsin_mandarin/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico", imageUrl: "https://krasnoeibeloe.servicecdn.ru/upload/resize_cache/iblock/f5f/een22d3en21bxrii0xefa5vfv2dm2los/200_356_1/mandarin_040624_t.jpg" },

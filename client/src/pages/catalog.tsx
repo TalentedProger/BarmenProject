@@ -192,11 +192,11 @@ export default function Catalog() {
 
     // Дополнительные фильтры
     if (minRating > 0) {
-      cocktails = cocktails.filter(cocktail => parseFloat(cocktail.rating) >= minRating);
+      cocktails = cocktails.filter(cocktail => cocktail.rating >= minRating);
     }
 
     if (maxPreparationTime < 30) {
-      cocktails = cocktails.filter(cocktail => (cocktail.preparationTime || 10) <= maxPreparationTime);
+      cocktails = cocktails.filter(() => 10 <= maxPreparationTime);
     }
 
     // Сортировка
@@ -207,7 +207,7 @@ export default function Catalog() {
           comparison = a.name.localeCompare(b.name);
           break;
         case "rating":
-          comparison = parseFloat(a.rating) - parseFloat(b.rating);
+          comparison = a.rating - b.rating;
           break;
         case "difficulty":
           const difficultyOrder = { easy: 1, medium: 2, hard: 3 };
@@ -298,7 +298,7 @@ export default function Catalog() {
                 
                 {/* Main Filters Row */}
                 <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
-                  <Select value={selectedCategory} onValueChange={(value) => startTransition(() => setSelectedCategory(value))} modal={false}>
+                  <Select value={selectedCategory} onValueChange={(value) => startTransition(() => setSelectedCategory(value))}>
                     <SelectTrigger className="flex-1 min-w-[140px] bg-night-blue border-gray-600 focus:border-neon-turquoise">
                       <SelectValue placeholder="Все категории" />
                     </SelectTrigger>
@@ -317,7 +317,7 @@ export default function Catalog() {
                     </SelectContent>
                   </Select>
                   
-                  <Select value={selectedDifficulty} onValueChange={(value) => startTransition(() => setSelectedDifficulty(value))} modal={false}>
+                  <Select value={selectedDifficulty} onValueChange={(value) => startTransition(() => setSelectedDifficulty(value))}>
                     <SelectTrigger className="flex-1 min-w-[120px] bg-night-blue border-gray-600 focus:border-neon-turquoise">
                       <SelectValue placeholder="Сложность" />
                     </SelectTrigger>
@@ -336,7 +336,7 @@ export default function Catalog() {
                   </Select>
 
                   {/* Sort Controls */}
-                  <Select value={sortBy} onValueChange={(value: "name" | "rating" | "difficulty") => startTransition(() => setSortBy(value))} modal={false}>
+                  <Select value={sortBy} onValueChange={(value: "name" | "rating" | "difficulty") => startTransition(() => setSortBy(value))}>
                     <SelectTrigger className="flex-1 min-w-[120px] bg-night-blue border-gray-600 focus:border-neon-turquoise">
                       <SelectValue placeholder="Сортировка" />
                     </SelectTrigger>

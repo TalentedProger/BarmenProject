@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Биттеры с lenta.com
@@ -6,6 +6,6 @@ import type { Ingredient } from "@shared/schema";
  * Категория: Биттеры
  */
 
-export const LENTA_BITTERS: Partial<Ingredient>[] = [
+export const LENTA_BITTERS: Partial<CatalogIngredient>[] = [
   // Товары будут добавлены после предоставления данных
 ];

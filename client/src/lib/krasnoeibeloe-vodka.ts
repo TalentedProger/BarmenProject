@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_VODKA: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_VODKA: Partial<CatalogIngredient>[] = [
   { name: "Водка Русский Стандарт", category: "alcohol", subtype: "Водка", color: "#F0F0F0", abv: 40, pricePerLiter: 857, volume: 700, tasteProfile: { sweet: 0, sour: 0, bitter: 1, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/vodka/_40_0_7_10/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Водка Медведь 0.5л", category: "alcohol", subtype: "Водка", color: "#F0F0F0", abv: 40, pricePerLiter: 500, volume: 500, tasteProfile: { sweet: 0, sour: 0, bitter: 1, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/vodka/__499/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Водка Ханская", category: "alcohol", subtype: "Водка", color: "#F0F0F0", abv: 40, pricePerLiter: 600, volume: 500, tasteProfile: { sweet: 0, sour: 0, bitter: 1, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/vodka/__876/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

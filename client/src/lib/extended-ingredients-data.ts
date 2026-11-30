@@ -1,8 +1,8 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 import { ALKOTEKA_WINES } from "./alkoteka-wines-data";
 
 // Расширенный список ингредиентов с новыми категориями алкоголя
-export const EXTENDED_INGREDIENTS: Partial<Ingredient>[] = [
+export const EXTENDED_INGREDIENTS: Partial<CatalogIngredient>[] = [
   // === ВОДКА ===
   {
     name: "Водка Русский Стандарт",

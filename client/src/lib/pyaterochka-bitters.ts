@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Биттеры и тоники из магазина Пятёрочка
@@ -7,7 +7,7 @@ import type { Ingredient } from "@shared/schema";
 
 const PYATEROCHKA_ICON = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/X5_Retail_Group_logo.svg/1200px-X5_Retail_Group_logo.svg.png";
 
-export const PYATEROCHKA_BITTERS: Partial<Ingredient>[] = [
+export const PYATEROCHKA_BITTERS: Partial<CatalogIngredient>[] = [
   {
     name: "Тоник Rich Bitter лимон 1л",
     category: "bitter",

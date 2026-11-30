@@ -16,6 +16,16 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 
+function normalizeIngredientDecimals(body: unknown): unknown {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return body;
+  const values = body as Record<string, unknown>;
+  return {
+    ...values,
+    ...(typeof values.abv === "number" ? { abv: String(values.abv) } : {}),
+    ...(typeof values.pricePerLiter === "number" ? { pricePerLiter: String(values.pricePerLiter) } : {})
+  };
+}
+
 /**
  * Регистрирует все административные маршруты
  */
@@ -125,7 +135,7 @@ export function registerAdminRoutes(app: Express) {
     logAdminAction('CREATE_INGREDIENT'),
     async (req, res) => {
       try {
-        const validatedData = insertIngredientSchema.parse(req.body);
+        const validatedData = insertIngredientSchema.parse(normalizeIngredientDecimals(req.body));
         const ingredient = await storage.createIngredient(validatedData);
         
         res.status(201).json({
@@ -156,7 +166,7 @@ export function registerAdminRoutes(app: Express) {
     async (req, res) => {
       try {
         const id = parseInt(req.params.id);
-        const validatedData = insertIngredientSchema.partial().parse(req.body);
+        const validatedData = insertIngredientSchema.partial().parse(normalizeIngredientDecimals(req.body));
         
         const ingredient = await storage.updateIngredient?.(id, validatedData);
         if (!ingredient) {
@@ -297,10 +307,12 @@ export function registerAdminRoutes(app: Express) {
       try {
         const recipeId = req.params.id;
         
-        const success = await storage.deleteRecipe?.(recipeId);
-        if (!success) {
+        const existingRecipe = await storage.getRecipe(recipeId);
+        if (!existingRecipe) {
           return res.status(404).json({ message: "Рецепт не найден" });
         }
+
+        await storage.deleteRecipe(recipeId);
 
         res.json({ message: "Рецепт удален успешно" });
       } catch (error) {
@@ -332,7 +344,7 @@ export function registerAdminRoutes(app: Express) {
         let filtered = users;
         if (search) {
           filtered = filtered.filter(user => 
-            user.email.toLowerCase().includes(search.toLowerCase()) ||
+            (user.email ?? "").toLowerCase().includes(search.toLowerCase()) ||
             user.nickname.toLowerCase().includes(search.toLowerCase())
           );
         }

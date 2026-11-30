@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_COGNAC_PART2: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_COGNAC_PART2: Partial<CatalogIngredient>[] = [
   { name: "Коньяк Кочари 5 лет 0.1л", category: "alcohol", subtype: "Коньяк", color: "#8B4513", abv: 40, pricePerLiter: 800, volume: 100, tasteProfile: { sweet: 6, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/konyak_armanyak_brendi/konyak/_5__67/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Коньяк грузинский Олд Мцхета 3 года", category: "alcohol", subtype: "Коньяк", color: "#D2691E", abv: 40, pricePerLiter: 500, volume: 500, tasteProfile: { sweet: 5, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/konyak_armanyak_brendi/konyak/konyak_gruzinskiy_old_mtskheta_3_goda/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Коньяк Грузинский Олд Мцхета 5 лет", category: "alcohol", subtype: "Коньяк", color: "#8B4513", abv: 40, pricePerLiter: 600, volume: 500, tasteProfile: { sweet: 6, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/konyak_armanyak_brendi/konyak/konyak_gruzinskiy_old_mtskheta_5_let/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

@@ -1,11 +1,11 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Газированные напитки с krasnoeibeloe.ru (Часть 2 из 2)
  * Данные собраны вручную (1 ноября 2025)
  */
 
-export const KRASNOEIBELOE_SODAS_PART2: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_SODAS_PART2: Partial<CatalogIngredient>[] = [
   // === СТРАНИЦА 2 ===
   { name: "Фруктовая Fresh Bar Jelly Bears 0.48л", category: "soda", color: "#FF6347", abv: 0, pricePerLiter: 125, volume: 480, tasteProfile: { sweet: 7, sour: 2, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/gazirovannaya-voda/gazirovannyy_napitok_fresh_bar_jelly_bears/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Лимонад Рич индиан тоник 1л", category: "soda", color: "#FFD700", abv: 0, pricePerLiter: 70, volume: 1000, tasteProfile: { sweet: 3, sour: 4, bitter: 2, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/gazirovannaya-voda/gaz_voda_rich_indiana_tonik_/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

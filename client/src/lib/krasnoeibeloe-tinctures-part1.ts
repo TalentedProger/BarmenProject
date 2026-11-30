@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_TINCTURES_PART1: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_TINCTURES_PART1: Partial<CatalogIngredient>[] = [
   // === Страница 1 ===
   { name: "Настойка горькая Немирофф Украинская Медовая с перцем 0.5л", category: "alcohol", subtype: "Настойка", color: "#FFD700", abv: 40, pricePerLiter: 800, volume: 500, tasteProfile: { sweet: 6, sour: 0, bitter: 4, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/nastoyka/nastoyka_gorkaya_nemiroff_medovaya_s_pertsem/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Настойка горькая Золотой Джокер 0.5л", category: "alcohol", subtype: "Настойка", color: "#DAA520", abv: 40, pricePerLiter: 600, volume: 500, tasteProfile: { sweet: 3, sour: 0, bitter: 5, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/nastoyka/37104-nastoyka_gorkaya_zolotoy_dzhoker_40_0_5/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

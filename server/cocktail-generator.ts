@@ -281,7 +281,7 @@ export class CocktailGenerator {
     // Рассчитываем характеристики
     const totalVolume = recipeIngredients.reduce((sum, item) => sum + item.amount, 0);
     const totalAlcohol = recipeIngredients.reduce((sum, item) => {
-      return sum + (item.amount * (parseFloat(item.ingredient.abv.toString()) / 100));
+      return sum + (item.amount * (parseFloat(item.ingredient.abv ?? "0") / 100));
     }, 0);
     const totalAbv = totalVolume > 0 ? (totalAlcohol / totalVolume) * 100 : 0;
     // Используем функцию calculateIngredientCost для правильного расчёта с учётом единицы измерения

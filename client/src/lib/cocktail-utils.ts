@@ -5,6 +5,7 @@ export interface TasteProfile {
   sour: number;
   bitter: number;
   alcohol: number;
+  refreshing?: number;
 }
 
 export interface CocktailCalculation {

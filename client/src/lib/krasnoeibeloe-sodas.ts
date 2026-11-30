@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 import { KRASNOEIBELOE_SODAS_PART1 } from "./krasnoeibeloe-sodas-part1";
 import { KRASNOEIBELOE_SODAS_PART2 } from "./krasnoeibeloe-sodas-part2";
 
@@ -16,7 +16,7 @@ import { KRASNOEIBELOE_SODAS_PART2 } from "./krasnoeibeloe-sodas-part2";
  * - Цитрус: 3 товара
  */
 
-export const KRASNOEIBELOE_SODAS: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_SODAS: Partial<CatalogIngredient>[] = [
   ...KRASNOEIBELOE_SODAS_PART1,
   ...KRASNOEIBELOE_SODAS_PART2
 ];

@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * ВАЖНО: Для добавления реальных товаров с Alkoteka:
@@ -19,7 +19,7 @@ import type { Ingredient } from "@shared/schema";
 // Реальные напитки из Alkoteka
 // ВАЖНО: Добавляйте сюда ТОЛЬКО реально спарсенные товары!
 // Используйте команду: npm run parse:alkoteka "URL_ТОВАРА"
-export const ALKOTEKA_WINES: Partial<Ingredient>[] = [
+export const ALKOTEKA_WINES: Partial<CatalogIngredient>[] = [
   // Вставляйте сюда результаты парсинга
   // Пример использования:
   // 1. Запустите: npm run parse:alkoteka "https://alkoteka.com/product/..."

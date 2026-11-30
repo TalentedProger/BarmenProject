@@ -125,6 +125,12 @@ export class MemoryStorage implements IStorage {
       this.ingredients.set(id, {
         id,
         ...ingredient,
+        subtype: ingredient.subtype ?? null,
+        sourceUrl: ingredient.sourceUrl ?? null,
+        sourceName: ingredient.sourceName ?? null,
+        sourceIcon: ingredient.sourceIcon ?? null,
+        imageUrl: ingredient.imageUrl ?? null,
+        volume: ingredient.volume ?? null,
         abv: ingredient.abv || null,
         unit: ingredient.unit || "ml",
         createdAt: new Date()
@@ -223,6 +229,12 @@ export class MemoryStorage implements IStorage {
     const newIngredient: Ingredient = {
       id,
       ...ingredient,
+      subtype: ingredient.subtype ?? null,
+      sourceUrl: ingredient.sourceUrl ?? null,
+      sourceName: ingredient.sourceName ?? null,
+      sourceIcon: ingredient.sourceIcon ?? null,
+      imageUrl: ingredient.imageUrl ?? null,
+      volume: ingredient.volume ?? null,
       abv: ingredient.abv || null,
       unit: ingredient.unit || "ml",
       createdAt: new Date()
@@ -504,7 +516,7 @@ export class MemoryStorage implements IStorage {
 
   async getUsers(): Promise<User[]> {
     return Array.from(this.users.values()).sort((a, b) => 
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime()
     );
   }
 
@@ -545,7 +557,7 @@ export class MemoryStorage implements IStorage {
 
   async getRecentRecipes(limit: number): Promise<Recipe[]> {
     const recipes = Array.from(this.recipes.values())
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
     return recipes.slice(0, limit);
   }
 }
@@ -558,6 +570,31 @@ export class PostgresStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
     const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
     return result[0];
+  }
+
+  async getUserById(id: string): Promise<User | undefined> {
+    return this.getUser(id);
+  }
+
+  async updateUserProfile(userId: string, data: { nickname?: string; profileImageUrl?: string }): Promise<User | undefined> {
+    const result = await db.update(users)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return result[0];
+  }
+
+  async getUsers(): Promise<User[]> {
+    return db.select().from(users).orderBy(desc(users.createdAt));
+  }
+
+  async getUsersCount(): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(users);
+    return Number(result[0]?.count ?? 0);
+  }
+
+  async getRecentUsers(limit: number): Promise<User[]> {
+    return db.select().from(users).orderBy(desc(users.createdAt)).limit(limit);
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
@@ -592,7 +629,7 @@ export class PostgresStorage implements IStorage {
     }
   }
 
-т  // Ingredient operations
+  // Ingredient operations
   async getIngredients(): Promise<Ingredient[]> {
     return await db.select().from(ingredients);
   }
@@ -604,6 +641,21 @@ export class PostgresStorage implements IStorage {
   async createIngredient(ingredient: InsertIngredient): Promise<Ingredient> {
     const result = await db.insert(ingredients).values(ingredient).returning();
     return result[0];
+  }
+
+  async updateIngredient(id: number, ingredient: Partial<InsertIngredient>): Promise<Ingredient | undefined> {
+    const result = await db.update(ingredients).set(ingredient).where(eq(ingredients.id, id)).returning();
+    return result[0];
+  }
+
+  async deleteIngredient(id: number): Promise<boolean> {
+    const result = await db.delete(ingredients).where(eq(ingredients.id, id)).returning({ id: ingredients.id });
+    return result.length > 0;
+  }
+
+  async getIngredientsCount(): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(ingredients);
+    return Number(result[0]?.count ?? 0);
   }
 
   // Glass type operations
@@ -629,6 +681,15 @@ export class PostgresStorage implements IStorage {
       .offset(offset);
   }
 
+  async getRecipesCount(): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(recipes);
+    return Number(result[0]?.count ?? 0);
+  }
+
+  async getRecentRecipes(limit: number): Promise<Recipe[]> {
+    return db.select().from(recipes).orderBy(desc(recipes.createdAt)).limit(limit);
+  }
+
   async getRecipe(id: string): Promise<Recipe | undefined> {
     const result = await db.select().from(recipes).where(eq(recipes.id, id)).limit(1);
     return result[0];
@@ -645,7 +706,7 @@ export class PostgresStorage implements IStorage {
       .where(eq(recipeIngredients.recipeId, id))
       .orderBy(recipeIngredients.order);
 
-    const ingredientsWithData = recipeIngredientsData.map(row => ({
+    const ingredientsWithData = recipeIngredientsData.map((row: { recipe_ingredients: RecipeIngredient; ingredients: Ingredient | null }) => ({
       ...row.recipe_ingredients,
       ingredient: row.ingredients!
     }));
@@ -725,7 +786,7 @@ export class PostgresStorage implements IStorage {
       .where(eq(recipeIngredients.recipeId, recipeId))
       .orderBy(recipeIngredients.order);
 
-    return result.map(row => ({
+    return result.map((row: { recipe_ingredients: RecipeIngredient; ingredients: Ingredient | null }) => ({
       ...row.recipe_ingredients,
       ingredient: row.ingredients!
     }));
@@ -749,7 +810,7 @@ export class PostgresStorage implements IStorage {
       .where(eq(userFavorites.userId, userId))
       .orderBy(desc(userFavorites.createdAt));
 
-    return result.map(row => ({
+    return result.map((row: { user_favorites: UserFavorite; recipes: Recipe | null }) => ({
       ...row.user_favorites,
       recipe: row.recipes!
     }));
@@ -800,7 +861,9 @@ export class PostgresStorage implements IStorage {
     const result = await db.insert(recipeRatings).values(newRating).returning();
     
     // Update average rating for the recipe
-    await this.updateRecipeAverageRating(rating.recipeId);
+    if (rating.recipeId) {
+      await this.updateRecipeAverageRating(rating.recipeId);
+    }
     
     return result[0];
   }

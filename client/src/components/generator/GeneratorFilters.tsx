@@ -255,7 +255,7 @@ export default function GeneratorFilters({ filters, onFiltersChange, onReset }: 
               <Label className="text-base font-semibold text-cream mb-2 block">
                 Тип стакана
               </Label>
-              <Select value={filters.glassType} onValueChange={(value) => updateFilters({ glassType: value })} modal={false}>
+              <Select value={filters.glassType} onValueChange={(value) => updateFilters({ glassType: value })}>
                 <SelectTrigger>
                   <SelectValue placeholder="Выберите тип стакана" />
                 </SelectTrigger>
@@ -283,7 +283,6 @@ export default function GeneratorFilters({ filters, onFiltersChange, onReset }: 
               <Select 
                 value={filters.complexity} 
                 onValueChange={(value: 'simple' | 'medium' | 'complex') => updateFilters({ complexity: value })}
-                modal={false}
               >
                 <SelectTrigger>
                   <SelectValue />

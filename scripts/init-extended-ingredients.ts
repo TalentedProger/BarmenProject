@@ -1,6 +1,6 @@
 import { EXTENDED_INGREDIENTS, EXTENDED_GLASS_TYPES } from '../client/src/lib/extended-ingredients-data';
 import { storage } from '../server/storage';
-import type { Ingredient, GlassType } from '@shared/schema';
+import { insertIngredientSchema, type InsertGlassType } from '@shared/schema';
 
 /**
  * Скрипт для инициализации базы данных расширенным списком ингредиентов
@@ -28,7 +28,22 @@ async function initializeExtendedIngredients() {
     let addedCount = 0;
     for (const ingredientData of newIngredients) {
       try {
-        const ingredient = await storage.createIngredient(ingredientData as Partial<Ingredient>);
+        const ingredientInput = insertIngredientSchema.parse({
+          name: ingredientData.name!,
+          category: ingredientData.category!,
+          subtype: ingredientData.subtype ?? null,
+          color: ingredientData.color!,
+          abv: String(ingredientData.abv ?? 0),
+          pricePerLiter: String(ingredientData.pricePerLiter ?? 0),
+          tasteProfile: ingredientData.tasteProfile,
+          unit: ingredientData.unit ?? 'ml',
+          sourceUrl: ingredientData.sourceUrl ?? null,
+          sourceName: ingredientData.sourceName ?? null,
+          sourceIcon: ingredientData.sourceIcon ?? null,
+          imageUrl: ingredientData.imageUrl ?? null,
+          volume: ingredientData.volume ?? null
+        });
+        const ingredient = await storage.createIngredient(ingredientInput);
         console.log(`✅ Добавлен: ${ingredient.name} (${ingredient.category})`);
         addedCount++;
       } catch (error) {
@@ -47,7 +62,12 @@ async function initializeExtendedIngredients() {
     let addedGlassesCount = 0;
     for (const glassData of newGlasses) {
       try {
-        const glass = await storage.createGlassType(glassData as Partial<GlassType>);
+        const glassInput: InsertGlassType = {
+          name: glassData.name,
+          capacity: glassData.capacity,
+          shape: glassData.shape
+        };
+        const glass = await storage.createGlassType(glassInput);
         console.log(`✅ Добавлен стакан: ${glass.name} (${glass.capacity}ml)`);
         addedGlassesCount++;
       } catch (error) {

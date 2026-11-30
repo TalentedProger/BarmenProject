@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_WHISKEY_PART1: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WHISKEY_PART1: Partial<CatalogIngredient>[] = [
   // === Страница 1 ===
   { name: "Виски Фоулерс 0.7л", category: "alcohol", subtype: "Виски", color: "#D2691E", abv: 40, pricePerLiter: 714, volume: 700, tasteProfile: { sweet: 3, sour: 0, bitter: 4, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/viski_zernovoy_foulers/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Виски Нобл Стаг 0.25л", category: "alcohol", subtype: "Виски", color: "#D2691E", abv: 40, pricePerLiter: 600, volume: 250, tasteProfile: { sweet: 3, sour: 0, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/viski_nobl_stag_3_goda_kupazhirovannyy_1/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

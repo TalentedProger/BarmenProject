@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_TEQUILA: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_TEQUILA: Partial<CatalogIngredient>[] = [
   { name: "Текила Ольмека Золотая", category: "alcohol", subtype: "Текила", color: "#FFD700", abv: 38, pricePerLiter: 1857, volume: 700, tasteProfile: { sweet: 4, sour: 2, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/tekila/_0_7_13/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток спиртной текила Ольмека Белая", category: "alcohol", subtype: "Текила", color: "#F0F0F0", abv: 38, pricePerLiter: 1857, volume: 700, tasteProfile: { sweet: 3, sour: 2, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/tekila/__177/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Текила Эсполон Бланко", category: "alcohol", subtype: "Текила", color: "#F0F0F0", abv: 40, pricePerLiter: 2133, volume: 750, tasteProfile: { sweet: 3, sour: 2, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/tekila/__311/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

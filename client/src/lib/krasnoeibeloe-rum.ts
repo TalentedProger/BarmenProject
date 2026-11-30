@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_RUM: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_RUM: Partial<CatalogIngredient>[] = [
   { name: "Ром Мама Джама Блэк выдержанный", category: "alcohol", subtype: "Ром", color: "#654321", abv: 38, pricePerLiter: 857, volume: 700, tasteProfile: { sweet: 5, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/rom/rom_mama_dzhama_blek_vyderzhannyy_/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Ром Закапа Юбилейный 23 года", category: "alcohol", subtype: "Ром", color: "#8B4513", abv: 40, pricePerLiter: 7143, volume: 700, tasteProfile: { sweet: 7, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/rom/_23_/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Ром выдержанный Сангсом", category: "alcohol", subtype: "Ром", color: "#8B4513", abv: 40, pricePerLiter: 1429, volume: 700, tasteProfile: { sweet: 6, sour: 1, bitter: 2, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/rom/rom_vyderzhannyy_sangsom_v_p_k/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

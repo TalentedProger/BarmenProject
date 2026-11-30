@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_VERMOUTH: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_VERMOUTH: Partial<CatalogIngredient>[] = [
   { name: "Напиток виноградосодержащий Мартини Бьянко белый сладкий 0.5л", category: "alcohol", subtype: "Вермут", color: "#FFFACD", abv: 15, pricePerLiter: 1000, volume: 500, tasteProfile: { sweet: 7, sour: 1, bitter: 3, alcohol: 4 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vermut/napitok_aromatizirovannyy_vinogradosoderzhashchiy_martini_byanko_belyy_sladkiy_1/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток виноградосодержащий Мартини Фиеро сладкий 0.5л", category: "alcohol", subtype: "Вермут", color: "#FF6347", abv: 14.9, pricePerLiter: 1000, volume: 500, tasteProfile: { sweet: 7, sour: 1, bitter: 3, alcohol: 4 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vermut/napitok_aromatizirovannyy_vinogradosoderzhashchiy_martini_fiero_sladkiy_1/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Напиток виноградосодержащий Мартини Фиеро сладкий 0.75л", category: "alcohol", subtype: "Вермут", color: "#FF6347", abv: 14.9, pricePerLiter: 1067, volume: 750, tasteProfile: { sweet: 7, sour: 1, bitter: 3, alcohol: 4 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vermut/napitok_aromatizirovannyy_vinogradosoderzhashchiy_martini_fiero_sladkiy/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

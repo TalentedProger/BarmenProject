@@ -364,6 +364,12 @@ export default function Generator() {
     // Convert ingredients to proper format
     const ingredients = generatedRecipe.ingredients.map(item => ({
       ingredient: {
+        subtype: null,
+        sourceUrl: null,
+        sourceName: null,
+        sourceIcon: null,
+        imageUrl: null,
+        volume: null,
         ...item.ingredient,
         createdAt: new Date(),
         // Сохраняем реальные данные ингредиента вместо принудительного 'alcohol'/'ml'

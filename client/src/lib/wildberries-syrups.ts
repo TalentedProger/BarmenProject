@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Сиропы для коктейлей с Wildberries
@@ -6,7 +6,7 @@ import type { Ingredient } from "@shared/schema";
  * Все товары объемом 1 литр с реальными ценами, фото и ссылками
  */
 
-export const WILDBERRIES_SYRUPS: Partial<Ingredient>[] = [
+export const WILDBERRIES_SYRUPS: Partial<CatalogIngredient>[] = [
   {
     name: "Сироп Попкорн для кофе и десертов 1 л стекло",
     category: "syrup",

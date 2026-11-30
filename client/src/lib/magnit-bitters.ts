@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Биттеры и тоники из магазина Магнит
@@ -7,7 +7,7 @@ import type { Ingredient } from "@shared/schema";
 
 const MAGNIT_ICON = "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/New-logo-magnit.jpg/960px-New-logo-magnit.jpg";
 
-export const MAGNIT_BITTERS: Partial<Ingredient>[] = [
+export const MAGNIT_BITTERS: Partial<CatalogIngredient>[] = [
   {
     name: "Напиток Chillout Bitter Raspberry 900мл",
     category: "bitter",

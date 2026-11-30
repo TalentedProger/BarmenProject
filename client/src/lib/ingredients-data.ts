@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 import { ALKOTEKA_REAL_PRODUCTS } from "./alkoteka-real-products";
 import { KRASNOEIBELOE_SODAS } from "./krasnoeibeloe-sodas";
 import { KRASNOEIBELOE_JUICES } from "./krasnoeibeloe-juices";
@@ -23,7 +23,7 @@ import { WILDBERRIES_SYRUPS } from "./wildberries-syrups-new";
 import { MAGNIT_BITTERS } from "./magnit-bitters";
 
 // Список ингредиентов с реальными товарами
-export const SAMPLE_INGREDIENTS: Partial<Ingredient>[] = [
+export const SAMPLE_INGREDIENTS: Partial<CatalogIngredient>[] = [
   // === РЕАЛЬНЫЕ ТОВАРЫ ALKOTEKA (90 позиций) ===
   ...ALKOTEKA_REAL_PRODUCTS,
 

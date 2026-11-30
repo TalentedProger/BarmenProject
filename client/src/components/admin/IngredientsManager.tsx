@@ -208,9 +208,9 @@ export default function IngredientsManager() {
       name: ingredient.name,
       category: ingredient.category,
       color: ingredient.color,
-      abv: parseFloat(ingredient.abv.toString()),
+      abv: parseFloat(ingredient.abv ?? "0"),
       pricePerLiter: parseFloat(ingredient.pricePerLiter.toString()),
-      tasteProfile: ingredient.tasteProfile,
+      tasteProfile: ingredient.tasteProfile as { sweet: number; sour: number; bitter: number; alcohol: number },
       unit: ingredient.unit
     });
   };
@@ -268,7 +268,7 @@ export default function IngredientsManager() {
                 
                 <div>
                   <Label htmlFor="category">Категория</Label>
-                  <Select value={formData.category} onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))} modal={false}>
+                  <Select value={formData.category} onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -336,7 +336,7 @@ export default function IngredientsManager() {
 
               <div>
                 <Label htmlFor="unit">Единица измерения</Label>
-                <Select value={formData.unit} onValueChange={(value) => setFormData(prev => ({ ...prev, unit: value }))} modal={false}>
+                <Select value={formData.unit} onValueChange={(value) => setFormData(prev => ({ ...prev, unit: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -430,7 +430,7 @@ export default function IngredientsManager() {
             
             <div>
               <Label htmlFor="category-filter">Категория</Label>
-              <Select value={category} onValueChange={setCategory} modal={false}>
+              <Select value={category} onValueChange={setCategory}>
                 <SelectTrigger className="w-48">
                   <SelectValue />
                 </SelectTrigger>
@@ -510,7 +510,7 @@ export default function IngredientsManager() {
                           </Badge>
                         </td>
                         <td className="p-4 text-cream">
-                          {parseFloat(ingredient.abv.toString())}%
+                          {parseFloat(ingredient.abv ?? "0")}%
                         </td>
                         <td className="p-4 text-cream">
                           {parseFloat(ingredient.pricePerLiter.toString())}₽
@@ -602,7 +602,7 @@ export default function IngredientsManager() {
               
               <div>
                 <Label htmlFor="edit-category">Категория</Label>
-                <Select value={formData.category} onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))} modal={false}>
+                <Select value={formData.category} onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>

@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Фрукты и ягоды с 5ka.ru (Пятёрочка)
@@ -14,7 +14,7 @@ import type { Ingredient } from "@shared/schema";
  * - Экзотические: 14 позиций
  */
 
-export const PYATEROCHKA_FRUITS: Partial<Ingredient>[] = [
+export const PYATEROCHKA_FRUITS: Partial<CatalogIngredient>[] = [
   // === ВИНОГРАД ===
   {
     name: "Виноград Шайн Мускат нефритовый",

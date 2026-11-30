@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_TINCTURES_PART2: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_TINCTURES_PART2: Partial<CatalogIngredient>[] = [
   // === Страница 2 ===
   { name: "Настойка Русская мозаика клюква на коньяке сладкая", category: "alcohol", subtype: "Настойка", color: "#DC143C", abv: 18.5, pricePerLiter: 500, volume: 500, tasteProfile: { sweet: 7, sour: 4, bitter: 1, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/nastoyka/nastoyka_sladkaya_russkaya_mozaika_klyukva_na_konyake/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Настойка сладкая Царская крепость рябина на коньяке", category: "alcohol", subtype: "Настойка", color: "#FF6347", abv: 21, pricePerLiter: 600, volume: 500, tasteProfile: { sweet: 7, sour: 3, bitter: 2, alcohol: 4 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vodka_nastoyki/nastoyka/nastoyka_sladkaya_tsarskaya_krepost_ryabina_na_konyake/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

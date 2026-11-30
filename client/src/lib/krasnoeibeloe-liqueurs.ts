@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_LIQUEURS: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_LIQUEURS: Partial<CatalogIngredient>[] = [
   // === Страница 1 ===
   { name: "Напиток спиртной Апероль 0.7л", category: "alcohol", subtype: "Ликёр", color: "#FF6600", abv: 11, pricePerLiter: 1714, volume: 700, tasteProfile: { sweet: 6, sour: 4, bitter: 5, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/likery/napitok_spirtnoy_aperol_aperitiv/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Ликер М-р Вайлдмейстер 0.2л", category: "alcohol", subtype: "Ликёр", color: "#654321", abv: 35, pricePerLiter: 1000, volume: 200, tasteProfile: { sweet: 7, sour: 1, bitter: 3, alcohol: 6 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/rom_jin_tequila_liquor/likery/liker_desertnyy_m_r_vayldmeyster/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

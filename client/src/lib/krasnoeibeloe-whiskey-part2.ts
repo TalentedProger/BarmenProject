@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_WHISKEY_PART2: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WHISKEY_PART2: Partial<CatalogIngredient>[] = [
   // === Страница 2 ===
   { name: "Виски Фокс энд Догс 3 года", category: "alcohol", subtype: "Виски", color: "#D2691E", abv: 40, pricePerLiter: 800, volume: 500, tasteProfile: { sweet: 3, sour: 0, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/_3__62/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Виски Теннесси Джек Дениелс", category: "alcohol", subtype: "Виски", color: "#8B4513", abv: 40, pricePerLiter: 4286, volume: 700, tasteProfile: { sweet: 5, sour: 0, bitter: 3, alcohol: 7 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/viski/_2__2/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

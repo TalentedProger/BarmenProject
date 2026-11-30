@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Нектары с lenta.com
@@ -6,6 +6,6 @@ import type { Ingredient } from "@shared/schema";
  * Подкатегория: Соки > Нектары
  */
 
-export const LENTA_NECTARS: Partial<Ingredient>[] = [
+export const LENTA_NECTARS: Partial<CatalogIngredient>[] = [
   // Товары будут добавлены после предоставления данных
 ];

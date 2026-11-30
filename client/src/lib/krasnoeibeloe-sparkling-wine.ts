@@ -1,6 +1,6 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
-export const KRASNOEIBELOE_SPARKLING_WINE: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_SPARKLING_WINE: Partial<CatalogIngredient>[] = [
   { name: "Вино игристое Атто Примо Асти белое сладкое", category: "alcohol", subtype: "Вино игристое", color: "#FFFACD", abv: 7.5, pricePerLiter: 800, volume: 750, tasteProfile: { sweet: 8, sour: 2, bitter: 0, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vino_igristoe/vino_igristoe_atto_primo_asti_docg_zashch_naim_bel_sl_/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Сидр Чеароквонти Бьянко фруктовый газированный", category: "alcohol", subtype: "Вино игристое", color: "#F5DEB3", abv: 6, pricePerLiter: 400, volume: 750, tasteProfile: { sweet: 7, sour: 3, bitter: 0, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vino_igristoe/sidr_chearokvonti_byanko_fruktovyy_gazirovannyy/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Вино игристое Мартини Брют белое брют", category: "alcohol", subtype: "Вино игристое", color: "#FFFACD", abv: 11.5, pricePerLiter: 1067, volume: 750, tasteProfile: { sweet: 1, sour: 4, bitter: 0, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino_igristoe_shampanskoe/vino_igristoe/vino_igristoe_martini_bryut_bel_bryut/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

@@ -1,8 +1,8 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 // Белое вино с сайта Красное&Белое
 // Страницы 1-4 фильтра по белому вину (объем 0.37-1л, крепость 8-15%)
-export const KRASNOEIBELOE_WINE_WHITE: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WINE_WHITE: Partial<CatalogIngredient>[] = [
   // Страница 1
   { name: "Вино Коэльо Бранко белое сухое", category: "alcohol", subtype: "Вино белое", color: "#F7E7CE", abv: 12, pricePerLiter: 1067, volume: 375, tasteProfile: { sweet: 1, sour: 4, bitter: 1, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_koelo_branko_beloe_sukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Вино Тенуте Россетти Пино Гриджио белое сухое", category: "alcohol", subtype: "Вино белое", color: "#F7E7CE", abv: 12.5, pricePerLiter: 1200, volume: 750, tasteProfile: { sweet: 1, sour: 4, bitter: 1, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_tenute_rossetti_pino_gridzhio_beloe_sukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

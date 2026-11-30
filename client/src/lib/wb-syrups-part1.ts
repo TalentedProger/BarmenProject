@@ -1,10 +1,10 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 const U = "https://www.wildberries.ru/catalog/0/search.aspx?page=1&sort=popular&search=%D1%81%D0%B8%D1%80%D0%BE%D0%BF%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%BA%D0%BE%D0%BA%D1%82%D0%B5%D0%B9%D0%BB%D0%B5%D0%B9&fbrand=263215#c172715008";
 const I = "/src/assets/syryp_ingridient_img.jpg";
 const W = "https://avatars.mds.yandex.net/get-altay/15417312/2a0000019657128152a68f1e447f3ed1ea42/XXL_height";
 
-export const WB_SYRUPS_PART1: Partial<Ingredient>[] = [
+export const WB_SYRUPS_PART1: Partial<CatalogIngredient>[] = [
   {name:"Сироп Голубой Кюрасао для коктейлей и лимонадов 1л пэт",category:"syrup",color:"#0080FF",abv:0,pricePerLiter:265,volume:1000,tasteProfile:{sweet:8,sour:2,bitter:1,alcohol:0},unit:"ml",sourceUrl:U,sourceName:"Wildberries",sourceIcon:W,imageUrl:I},
   {name:"Сироп Голубой Кюрасао для коктейлей и лимонадов 1л.",category:"syrup",color:"#0080FF",abv:0,pricePerLiter:268,volume:1000,tasteProfile:{sweet:8,sour:2,bitter:1,alcohol:0},unit:"ml",sourceUrl:U,sourceName:"Wildberries",sourceIcon:W,imageUrl:I},
   {name:"Сироп Карамелизированный миндаль 1 л",category:"syrup",color:"#D2691E",abv:0,pricePerLiter:285,volume:1000,tasteProfile:{sweet:9,sour:0,bitter:1,alcohol:0},unit:"ml",sourceUrl:U,sourceName:"Wildberries",sourceIcon:W,imageUrl:I},

@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Реальные товары с Alkoteka.com
@@ -6,7 +6,7 @@ import type { Ingredient } from "@shared/schema";
  * Все цены, объемы и ссылки - актуальные
  */
 
-export const ALKOTEKA_REAL_PRODUCTS: Partial<Ingredient>[] = [
+export const ALKOTEKA_REAL_PRODUCTS: Partial<CatalogIngredient>[] = [
   // === ВИСКИ (10 товаров) ===
   { name: "Виски Jack Daniel's 0.7л", category: "alcohol", color: "#D2691E", abv: 40, pricePerLiter: 3000, volume: 700, tasteProfile: { sweet: 2, sour: 0, bitter: 4, alcohol: 9 }, unit: "ml", sourceUrl: "https://alkoteka.com/catalog/krepkiy-alkogol/dzhek-daniels-700-ml/", sourceName: "Alkoteka", sourceIcon: "https://alkoteka.com/app/images/common/favicon.ico" },
   { name: "Виски Jameson 0.7л", category: "alcohol", color: "#DAA520", abv: 40, pricePerLiter: 2571, volume: 700, tasteProfile: { sweet: 1, sour: 0, bitter: 3, alcohol: 9 }, unit: "ml", sourceUrl: "https://alkoteka.com/catalog/krepkiy-alkogol/dzheymson-700-ml/", sourceName: "Alkoteka", sourceIcon: "https://alkoteka.com/app/images/common/favicon.ico" },

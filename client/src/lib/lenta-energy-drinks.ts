@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Энергетики с lenta.com
@@ -6,6 +6,6 @@ import type { Ingredient } from "@shared/schema";
  * Категория: Энергетики
  */
 
-export const LENTA_ENERGY_DRINKS: Partial<Ingredient>[] = [
+export const LENTA_ENERGY_DRINKS: Partial<CatalogIngredient>[] = [
   // Товары будут добавлены после предоставления данных
 ];

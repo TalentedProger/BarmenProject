@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Энергетические напитки с 5ka.ru (Пятёрочка)
@@ -16,7 +16,7 @@ import type { Ingredient } from "@shared/schema";
  * - Volt Energy: 2 товара
  */
 
-export const PYATEROCHKA_ENERGY_DRINKS: Partial<Ingredient>[] = [
+export const PYATEROCHKA_ENERGY_DRINKS: Partial<CatalogIngredient>[] = [
   // === RED BULL ===
   {
     name: "Red Bull 0.473л",

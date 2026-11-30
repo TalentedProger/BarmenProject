@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Газированные напитки с krasnoeibeloe.ru (Часть 1 из 2)
@@ -7,7 +7,7 @@ import type { Ingredient } from "@shared/schema";
  * Цены примерные (50-80₽/л для больших объемов, 120-180₽/л для малых)
  */
 
-export const KRASNOEIBELOE_SODAS_PART1: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_SODAS_PART1: Partial<CatalogIngredient>[] = [
   // === СТРАНИЦА 1 ===
   { name: "Кола Добрый 0.3л", category: "soda", color: "#00BFFF", abv: 0, pricePerLiter: 150, volume: 300, tasteProfile: { sweet: 6, sour: 1, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/gazirovannaya-voda/gaz_voda_dobryy_kola_pet/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Кола Экспорт Стаил 0.5л", category: "soda", color: "#00BFFF", abv: 0, pricePerLiter: 100, volume: 500, tasteProfile: { sweet: 6, sour: 1, bitter: 0, alcohol: 0 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/soki-i-nektary/gazirovannaya-voda/silnogaz_napitok_b_a_eksport_stail_klassik_kola_1/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },

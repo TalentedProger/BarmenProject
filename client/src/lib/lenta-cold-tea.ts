@@ -1,4 +1,4 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 /**
  * Холодный чай с lenta.com
@@ -6,6 +6,6 @@ import type { Ingredient } from "@shared/schema";
  * Подкатегория: Газировка > Холодный чай
  */
 
-export const LENTA_COLD_TEA: Partial<Ingredient>[] = [
+export const LENTA_COLD_TEA: Partial<CatalogIngredient>[] = [
   // Товары будут добавлены после предоставления данных
 ];

@@ -1,8 +1,8 @@
-import type { Ingredient } from "@shared/schema";
+import type { CatalogIngredient } from "./catalog-ingredient";
 
 // Розовое вино с сайта Красное&Белое
 // Фильтр по розовому вину (объем 0.37-1л, крепость 8-15%)
-export const KRASNOEIBELOE_WINE_ROSE: Partial<Ingredient>[] = [
+export const KRASNOEIBELOE_WINE_ROSE: Partial<CatalogIngredient>[] = [
   { name: "Вино Бриза ду Мар Винью Верде розовое полусухое", category: "alcohol", subtype: "Вино розовое", color: "#FFB6C1", abv: 10, pricePerLiter: 733, volume: 750, tasteProfile: { sweet: 2, sour: 4, bitter: 1, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_briza_du_mar_vinyu_verde_rozovoe_polusukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Вино Галеоне Примитиво Салеттино розовое сухое", category: "alcohol", subtype: "Вино розовое", color: "#FFB6C1", abv: 12.5, pricePerLiter: 1133, volume: 750, tasteProfile: { sweet: 1, sour: 4, bitter: 1, alcohol: 3 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_galeone_primitivo_salentino_rozovoe_sukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
   { name: "Вино Маре Альта Винью Верде розовое полусухое", category: "alcohol", subtype: "Вино розовое", color: "#FFB6C1", abv: 10, pricePerLiter: 960, volume: 750, tasteProfile: { sweet: 2, sour: 4, bitter: 1, alcohol: 2 }, unit: "ml", sourceUrl: "https://krasnoeibeloe.ru/catalog/vino/vino_mare_alta_vinyu_verde_rozovoe_polusukhoe/", sourceName: "Красное&Белое", sourceIcon: "https://krasnoeibeloe.ru/favicon.ico" },
