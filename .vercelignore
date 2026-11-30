@@ -17,8 +17,7 @@ replit.nix
 *.db
 *.sqlite
 
-# Scripts and docs
-scripts/
+# Build uses scripts/seo/build.mjs; scripts must reach the Vercel builder.
 docs/
 
 # Git
@@ -41,4 +40,9 @@ COGNAC_*.md
 JUICE_*.md
 SODAS_*.md
 SPIRITS_*.md
-*.txt
+# Keep notes out of deployment without excluding client/public/robots.txt.
+/OPTIMIZATION_SUMMARY.txt
+/REDESIGN_COMPLETE.txt
+attached_assets/*.txt
+client/src/assets/*.txt
+scripts/urls.txt
